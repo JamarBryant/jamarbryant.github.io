@@ -7,6 +7,7 @@
 
 body {
     overflow-x: hidden; /* Prevents accidental horizontal scrolling */
+    background-color: black;
 }
 
 .showcase {
@@ -14,7 +15,7 @@ body {
     right: 0;
     width: 100%;
     min-height: 100vh;
-    height: 100%; /* Fixed missing semicolon */
+    height: 100%;
     padding: 100px;
     display: flex;
     justify-content: space-between;
@@ -208,7 +209,6 @@ body .menu ul li a:hover {
         font-size: 22px; /* Prevents logo from crowding the menu button */
     }
 
-    /* Slide-out menu takes less space on small phones so page stays visible */
     .showcase.active {
         right: 220px;
     }
