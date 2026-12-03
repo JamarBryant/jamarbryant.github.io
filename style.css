@@ -5,17 +5,19 @@
     font-family: 'Courier New', Courier, monospace;
 }
 
-body {
-    overflow-x: hidden; /* Prevents accidental horizontal scrolling */
-    background-color: black;
+html, body {
+    background-color: #000;
+    overflow-x: hidden;
+    width: 100%;
+    min-height: 100%;
 }
 
 .showcase {
-    position: absolute;
+    position: relative;
     right: 0;
     width: 100%;
     min-height: 100vh;
-    height: 100%;
+    min-height: 100dvh;
     padding: 100px;
     display: flex;
     justify-content: space-between;
@@ -23,6 +25,7 @@ body {
     color: white;
     z-index: 3;
     transition: 0.5s;
+    background-color: #000;
 }
 
 .showcase.active {
@@ -67,7 +70,7 @@ body {
 }
 
 body .menu {
-    position: absolute;
+    position: fixed;
     top: 0;
     right: 0;
     width: 300px;
@@ -199,14 +202,14 @@ body .menu ul li a:hover {
     letter-spacing: 4px;
 }
 
-/* --- MOBILE FIXES --- */
+/* --- PORTRAIT MOBILE FIXES --- */
 @media (max-width: 798px) {
     .showcase, .showcase header {
         padding: 25px;
     }
 
     .logo {
-        font-size: 22px; /* Prevents logo from crowding the menu button */
+        font-size: 22px;
     }
 
     .showcase.active {
@@ -221,7 +224,6 @@ body .menu ul li a:hover {
         padding: 20px 30px;
     }
 
-    /* Reset the 150px desktop offset and 700px forced widths */
     .text {
         left: 0;
         width: 100%;
@@ -248,17 +250,16 @@ body .menu ul li a:hover {
     .text a {
         font-size: 1em;
         background: rgba(255, 255, 255, 0.451);
-        margin: 12px 10px 0 0; /* Aligns button cleanly under the text */
+        margin: 12px 10px 0 0;
         padding: 8px 16px;
     }
 
-    .text a:hover { /* Fixed missing colon in 'a:hover' */
+    .text a:hover {
         background: rgb(255, 255, 255);
         color: black;
         letter-spacing: 2px;
     }
 
-    /* Tighten social icon spacing so they don't overflow */
     .social {
         left: 25px;
         bottom: 15px;
@@ -270,4 +271,53 @@ body .menu ul li a:hover {
     }
 }
 
+/* --- LANDSCAPE / HORIZONTAL PHONE FIXES --- */
+@media (max-height: 500px) {
+    .showcase {
+        padding: 90px 40px 70px 40px;
+        align-items: flex-start;
+    }
+
+    .showcase header {
+        padding: 15px 40px;
+    }
+
+    .text {
+        left: 0;
+        width: 100%;
+    }
+
+    .text h2 {
+        font-size: 1.8em;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .text h3 {
+        font-size: 1.1em;
+        min-width: 0;
+        width: 100%;
+        margin-top: 6px;
+    }
+
+    .text h4 {
+        font-size: 0.95em;
+        max-width: 100%;
+    }
+
+    .text a {
+        font-size: 0.95em;
+        margin: 10px 10px 0 0;
+        padding: 6px 14px;
+    }
+
+    .social {
+        bottom: 10px;
+        left: 40px;
+    }
+
+    .social li a img {
+        width: 22px !important;
+        margin: 5px 15px 5px 0;
+    }
 }
